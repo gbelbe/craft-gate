@@ -31,7 +31,7 @@ CG024   consolidate-duplicate-conditional         432  Martin Fowler (with Kent 
         TOTAL                                    2579
 
 8/35 heuristics have an automatic detector (22%) — the rest need the
-procedure in CRAFTSMANSHIP.md (ask the developer), not a scan.
+procedure in CRAFTSMANSHIP.md (a judgment call), not a scan.
 ```
 
 craftCov's own accounting stops there — it has no awareness of
@@ -160,8 +160,7 @@ per branch).
 
 **Not a hard whole-repo gate.** A full `craftcov.py` run doesn't fail CI —
 it's a report, meant for a human to decide what's worth a `tidy(...)`
-commit, the same "ask the developer, don't decide silently" principle as
-the rest of the catalog. What **does** gate CI is Refactor First (see
+commit, as with the rest of the catalog. What **does** gate CI is Refactor First (see
 `CRAFTSMANSHIP.md`) — not an absolute threshold, a relative one.
 
 **Testing the detectors: `tests/fixtures/`.** One small, hand-authored file

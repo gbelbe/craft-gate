@@ -24,29 +24,21 @@ only the Claude-Code-specific part: how to run its procedure in this tool.
 
 ## Running the procedure here
 
-`CRAFTSMANSHIP.md`'s procedure says "ask the developer to confirm before
-touching anything." In Claude Code, that means the `AskUserQuestion` tool,
-not a plain chat question:
+`CRAFTSMANSHIP.md`'s procedure has the author of the change decide which
+tidying is worth doing and do it, in its own commit, without stopping to ask.
+Follow it: name the smell and its source, make the change alone, and put the
+reason in the commit body, so a reviewer who disagrees can drop that commit
+without touching the feature.
 
-- **One candidate tidying**: ask a single go/no-go question, with the smell,
-  its source, and the value it brings in the option description.
-- **Several candidates**: ask one question with one option per candidate,
-  each option's description carrying its own smell/source/value — plus an
-  implicit "none of these" (the user can always decline).
+**Detectable subset**: for what craftCov can detect (`scripts/craftcov.py --list-detectors`),
+follow `CRAFTSMANSHIP.md`'s "Refactor First" section — scope craftCov to the
+touched file, fix one instance of every heuristic it finds present, bundle
+all of it into one `tidy(multi):` commit. No judgment call is needed there:
+presence (count > 0) *is* the decision, and CI's `refactor-first` gate checks
+the outcome mechanically.
 
-Never decide silently and never skip the ask because a candidate looks
-obvious — the catalog names *what* to consider, not *whether* it's worth it
-here, and that judgment call is the developer's.
-
-**Exception**: for the subset of the catalog craftCov can detect (`scripts/craftcov.py --list-detectors`),
-skip the ask entirely and follow `CRAFTSMANSHIP.md`'s "Refactor First"
-section instead — scope craftCov to the touched file, fix one instance of
-every heuristic it finds present, bundle all of it into one `tidy(multi):`
-commit. No judgment call needed there: presence (count > 0) *is* the
-decision, and CI's `refactor-first` gate checks the outcome mechanically.
-
-**Same exception** for cyclomatic/cognitive complexity, invariant return,
-and duplicated string literal (CG032-CG035) — `scripts/
+**Same for** cyclomatic/cognitive complexity, invariant return, and
+duplicated string literal (CG032-CG035) — `scripts/
 check_complexity_ratchet.py` (CI's `complexity` gate) checks these
 mechanically too, independent of craftCov; see CRAFTSMANSHIP.md's "The
 complexity ratchet."

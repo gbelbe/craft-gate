@@ -61,7 +61,7 @@ purpose: no maintained, reusable Python tool exists for any of them
 (checked against the design-smell-detection literature, which is
 Java/C#/C++-tooling-only). A regex or AST check confident enough to report
 these would cry wolf more than it'd help. Those stay a job for the
-procedure in CRAFTSMANSHIP.md (read the code, ask the developer), not this
+procedure in CRAFTSMANSHIP.md (read the code, then judge), not this
 script. craftCov finds the mechanically-checkable subset; it is not a
 replacement for the judgment call the rest of the catalog asks for.
 

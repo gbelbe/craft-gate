@@ -132,7 +132,7 @@ def _print_detector_coverage(catalog_by_id: dict[str, dict]) -> None:
     print(
         f"{n_detectable}/{n_total} heuristics have an automatic detector "
         f"({100 * n_detectable // n_total}%) — the rest need the procedure in "
-        f"CRAFTSMANSHIP.md (ask the developer), not a scan. Run with "
+        f"CRAFTSMANSHIP.md (a judgment call), not a scan. Run with "
         f"--list-detectors to see which is which."
     )
 
