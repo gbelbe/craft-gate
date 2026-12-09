@@ -152,7 +152,7 @@ def test_first_text_run_report_is_pinned_line_for_line(repo: Repo) -> None:
     assert out.startswith(FIRST_RUN)
     assert out.endswith(
         "\n8/35 heuristics have an automatic detector (22%) — the rest need the procedure in "
-        "CRAFTSMANSHIP.md (ask the developer), not a scan. Run with --list-detectors to see "
+        "CRAFTSMANSHIP.md (a judgment call), not a scan. Run with --list-detectors to see "
         "which is which.\n"
     )
 

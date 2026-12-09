@@ -19,8 +19,8 @@ Two separate concerns, on purpose:
    ("legacy," per Feathers' definition below), tidying needs a safety net
    first.
 
-Every entry below is attributed. When you act on one — proposing it to the
-developer, or citing it in a commit — **name the smell and its source**, the
+Every entry below is attributed. When you act on one — citing it in a commit
+or a review — **name the smell and its source**, the
 same way you'd cite a source in any other claim. "This function does two
 unrelated things (Feature Envy, Fowler)" is a specific, checkable claim.
 "This could be cleaner" is not.
@@ -34,19 +34,18 @@ unrelated things (Feature Envy, Fowler)" is a specific, checkable claim.
    out what it's actually worth here: the smell you found, its source, the
    tidying/refactoring that addresses it, and the concrete value it brings to
    the change that follows.
-3. **Ask the developer to confirm before touching anything — don't decide
-   silently.** Which tidying (if any) is worth doing is a judgment call the
-   automation can't make:
-   - One candidate: state the smell (with its source), the fix, and the
-     value it brings; ask for a go/no-go.
-   - Several candidates: present them as options, each with its own value
-     explanation and source; ask which to do — "none of these" is valid.
-4. Once confirmed, make *only* that change, confirm existing tests are
-   unchanged, and commit it alone (see **Commit convention** below).
+3. **Decide which tidying (if any) is worth doing, and do it — don't stop to
+   ask.** It is a judgment call, and the author of the change makes it. For
+   each candidate hold the smell (with its source), the fix, and the concrete
+   value it brings to the change that follows; do the ones worth doing.
+   "None of these" is a valid answer. Put the reasoning in the tidy commit's
+   body, so a reviewer who disagrees can drop that commit without touching
+   the feature.
+4. Make *only* that change, confirm existing tests are unchanged, and commit
+   it alone (see **Commit convention** below).
 5. Only then commit the feature/fix itself, as its own commit.
-6. If nothing applies, or the developer declines every option, don't invent
-   one — commit the feature with a `Tidy-Exempt:` trailer instead (see
-   below).
+6. If nothing applies, don't invent one — commit the feature with a
+   `Tidy-Exempt:` trailer instead (see below).
 7. Never mix a tidying commit with a behavior change in the same diff.
 
 ### Before writing new code
@@ -289,7 +288,7 @@ that the discipline (or an explicit, reviewable exemption) was followed.
 
 For any heuristic craftCov can detect (see DESIGN.md's craftCov section, or
 `scripts/craftcov.py --list-detectors` — <!-- fact:detectable -->8<!-- /fact --> of the
-<!-- fact:entries -->35<!-- /fact --> entries above), the "which tidying, ask the developer"
+<!-- fact:entries -->35<!-- /fact --> entries above), the "which tidying is worth doing"
 judgment call in step 3 of the procedure becomes fully mechanical instead:
 
 1. Before touching file `F`, scope craftCov to it:

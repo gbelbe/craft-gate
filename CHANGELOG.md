@@ -10,6 +10,10 @@ While the major version is 0, a breaking change bumps the minor version.
 
 ## Unreleased
 
+- **Changed:** the tidy procedure no longer asks the developer to confirm each tidying. The author of the change
+  decides which one is worth doing, does it in its own commit with the reason in the commit body, and a reviewer can
+  drop that commit. This is what `AGENTS.md` already told agents to do; `CRAFTSMANSHIP.md`, the `tidy-first` skill and
+  craftCov's closing line now say the same.
 - **Fixed:** `templates/test-impact.yml` recorded the map on every event but a pull request, so a scheduled or
   manual run could replace a good map. Only the merge queue and a push to the default branch record it.
   `scripts/mutation_run.py` marks its `tomllib` import `# isort: skip`, so a project whose ruff targets
